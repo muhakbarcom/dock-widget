@@ -1,12 +1,12 @@
-# Dock Widget
+# Dock Widget: dock ala Mac untuk Windows
 
 [English](README.md) · **Bahasa Indonesia**
 
-Dock ala Mac untuk Windows: satu file exe kecil, tanpa instalasi, tanpa runtime tambahan. Dibuat dengan Rust, Win32, dan Direct2D.
+Dock dan peluncur aplikasi gratis ala macOS untuk Windows, dengan pengaturan taskbar dan status sistem. Satu file exe portabel yang kecil, tanpa instalasi, tanpa runtime tambahan. Dibuat dengan Rust, Win32, dan Direct2D.
 
-**[Download](https://github.com/muhakbarcom/dock-widget/releases/latest/download/dock-widget.exe)** · [Halaman web](https://muhakbarcom.github.io/dock-widget/id/)
+**[Download untuk Windows](https://github.com/muhakbarcom/dock-widget/releases/latest/download/dock-widget.exe)** · [Halaman web](https://muhakbarcom.github.io/dock-widget/id/)
 
-![Dock Widget di desktop Windows](docs/dock.jpg)
+![Dock Widget, dock ala Mac, di desktop Windows](docs/dock.jpg)
 
 ## Pasang
 

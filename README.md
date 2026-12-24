@@ -1,16 +1,16 @@
-# Dock Widget
+# Dock Widget: a Mac-style dock for Windows
 
 **English** · [Bahasa Indonesia](README.id.md)
 
-A Mac-style dock for Windows: one small exe, no installer, no extra runtime. Built with Rust, Win32, and Direct2D.
+A free macOS-style dock and app launcher for Windows, with taskbar control and system status. One small portable exe, no installer, no extra runtime. Built with Rust, Win32, and Direct2D.
 
-**[Download](https://github.com/muhakbarcom/dock-widget/releases/latest/download/dock-widget.exe)** · [Website](https://muhakbarcom.github.io/dock-widget/)
+**[Download for Windows](https://github.com/muhakbarcom/dock-widget/releases/latest/download/dock-widget.exe)** · [Website](https://muhakbarcom.github.io/dock-widget/)
 
-![Dock Widget on a Windows desktop](docs/dock.jpg)
+![Dock Widget, a Mac-style dock, on a Windows desktop](docs/dock.jpg)
 
 The dock's own menus are in Indonesian for now. This page gives each label as it appears, with its meaning.
 
-## Install
+## Install the dock on Windows
 
 1. Put `dock-widget.exe` in a folder of its own. The dock keeps its items and settings in a `data` folder next to that file.
 2. Run it. The file is not signed yet, so Windows may show a SmartScreen warning. Choose **More info**, then **Run anyway**.
@@ -32,7 +32,7 @@ Tested on Windows 10 64-bit. Not tested on Windows 11 yet.
 - Right end: network, volume, battery, clock. Hover for details. Click the network icon for wired connection details and the Wi-Fi list, where you can connect, disconnect, and turn Wi-Fi on or off. Click the volume icon to set the volume and choose the speaker and microphone. Click the battery to open its settings. Click the clock for a calendar and the notification center.
 - When the dock is hidden: push the cursor against the very bottom edge of the main screen, near the middle. This works over fullscreen apps too.
 
-## Taskbar
+## Hide or keep the Windows taskbar
 
 - **Tampil** (shown) and **Otomatis** (auto-hide): the regular Windows settings, which stay in effect after the dock is closed.
 - **Hilang** (hidden): kept hidden while the dock is running. A second `dock-widget.exe` process brings the taskbar back if the dock is closed or crashes. If both are killed, open the dock again and choose **Tampil**.
@@ -41,7 +41,7 @@ Tested on Windows 10 64-bit. Not tested on Windows 11 yet.
 
 Right-click the dock and turn off **Nyala bareng Windows** (start with Windows), close the dock with **Tutup dock**, then delete its folder.
 
-## Build it yourself
+## Build from source
 
 You need [Rust](https://rustup.rs) with the MSVC toolchain.
 
