@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dock Widget: dock ala Mac untuk Windows</title>
+<meta name="description" content="Dock ala Mac untuk Windows. Satu file kecil, tanpa instalasi, gratis.">
+<meta property="og:title" content="Dock Widget: dock ala Mac untuk Windows">
+<meta property="og:description" content="Satu file kecil, tanpa instalasi, gratis.">
+<meta property="og:image" content="https://muhakbarcom.github.io/dock-widget/dock.jpg">
+<meta property="og:url" content="https://muhakbarcom.github.io/dock-widget/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<style>
+/* Radius: buttons are pills, everything else 16px. */
+:root { --bg: #f3f7f7; --ink: #10201f; --soft: #47605e; --line: #cddbda; --tint: #e2ecec; --accent: #17635f; --on-accent: #f3fbfa; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1616; --ink: #e8f1f0; --soft: #a3b8b6; --line: #253635; --tint: #142221; --accent: #86d3c9; --on-accent: #0b2321; }
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 650; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); max-width: 13ch; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
+h3 { font-size: 1.125rem; font-weight: 600; }
+p { color: var(--soft); max-width: 60ch; }
+img { display: block; width: 100%; height: auto; border-radius: 16px; }
+nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+nav b { font-weight: 650; }
+nav div { display: flex; gap: 1.5rem; }
+.hero { padding: 3rem 0 5rem; }
+.hero p { margin: 1.25rem 0 1.75rem; font-size: 1.1875rem; max-width: 46ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.button { display: inline-block; padding: .85rem 1.6rem; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform .15s; }
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(1px); }
+.hero img { margin-top: 3rem; min-height: 200px; object-fit: cover; object-position: 12% 100%; }
+section { padding: 5rem 0; }
+.panel { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: center; }
+.panel p { margin-top: 1rem; }
+.use { background: var(--tint); }
+.gestures { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.25rem 2.5rem; margin-top: 2.5rem; }
+.gestures div { grid-column: span 2; }
+.gestures div:nth-child(-n+2) { grid-column: span 3; }
+.gestures div:nth-child(-n+2) h3 { font-size: 1.5rem; letter-spacing: -.02em; }
+.install h2 { margin-bottom: 2.25rem; }
+ol { padding-left: 1.5rem; display: grid; gap: 1.5rem; }
+li::marker { color: var(--accent); font-weight: 650; }
+li { padding-left: .5rem; }
+.questions { border-top: 1px solid var(--line); }
+.questions h2 { margin-bottom: 1.75rem; }
+details { max-width: 760px; padding: .9rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { padding: .6rem 0 0 1.1rem; }
+footer { padding: 2.5rem 0; border-top: 1px solid var(--line); color: var(--soft); }
+code { font-family: Consolas, monospace; font-size: .95em; }
+@media (max-width: 767px) {
+  .panel, .gestures { grid-template-columns: 1fr; gap: 1.75rem; }
+  .gestures div, .gestures div:nth-child(-n+2) { grid-column: auto; }
+  .hero { padding: 1.75rem 0 3rem; }
+  section { padding: 3.5rem 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero img { animation: rise .8s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Utama">
+  <b>Dock Widget</b>
+  <div><a href="#pasang">Cara pasang</a><a href="https://github.com/muhakbarcom/dock-widget">GitHub</a></div>
+</nav>
+<main>
+  <div class="hero wrap">
+    <h1>Dock ala Mac untuk Windows</h1>
+    <p>Semua aplikasi favorit di bawah layar, muncul saat dibutuhkan. Gratis, satu file kecil, tanpa instalasi.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/muhakbarcom/dock-widget/releases/latest/download/dock-widget.exe">Download untuk Windows</a>
+    </div>
+    <img src="dock.jpg" width="1240" height="300" alt="Dock berisi aplikasi Windows di bawah layar. Ikon yang disorot membesar dan menampilkan namanya. Di ujung kanan ada jaringan, volume, baterai, dan jam.">
+  </div>
+
+  <section class="wrap panel">
+    <div>
+      <h2>Atur Windows dari dock</h2>
+      <p>Klik ikon gerigi untuk mengganti mode gelap, menyembunyikan ikon desktop, atau mengatur volume. Tombol kunci, sleep, restart, dan matikan juga ada di sana.</p>
+      <p>Taskbar bawaan bisa tampil, sembunyi otomatis, atau hilang. Kalau dipilih hilang, taskbar kembali sendiri begitu dock ditutup.</p>
+    </div>
+    <img src="panel.jpg" width="760" height="515" loading="lazy" alt="Panel pengaturan terbuka di atas dock, berisi pilihan taskbar, mode gelap, ikon desktop, volume, dan tombol daya.">
+  </section>
+
+  <section class="use">
+    <div class="wrap">
+      <h2>Cara pakainya</h2>
+      <div class="gestures">
+        <div><h3>Klik untuk membuka</h3><p>Kalau aplikasinya sudah terbuka, dock pindah ke jendelanya. Klik sekali lagi untuk minimize.</p></div>
+        <div><h3>Seret untuk menambah</h3><p>Jatuhkan file atau shortcut ke dock, atau tekan tombol + lalu cari aplikasinya.</p></div>
+        <div><h3>Geser untuk mengurutkan</h3><p>Ikon lain otomatis memberi tempat.</p></div>
+        <div><h3>Tarik ke atas untuk menghapus</h3><p>Yang hilang cuma ikonnya di dock. Aplikasinya tetap ada.</p></div>
+        <div><h3>Klik kanan untuk pengaturan</h3><p>Ukuran ikon, mode sembunyi, dan nyala bareng Windows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap install" id="pasang">
+    <h2>Cara pasang</h2>
+    <ol>
+      <li><h3>Pindahkan ke folder tersendiri</h3><p>Dock menyimpan pengaturan di sebelah filenya, jadi jangan dibiarkan di folder Downloads.</p></li>
+      <li><h3>Buka <code>dock-widget.exe</code></h3><p>Windows bisa menampilkan peringatan karena file ini belum ditandatangani. Pilih More info, lalu Run anyway. Kalau ragu, <a href="https://github.com/muhakbarcom/dock-widget">periksa kodenya</a> dulu.</p></li>
+      <li><h3>Dekatkan kursor ke tepi bawah layar</h3><p>Dock muncul dengan aplikasi yang sudah disematkan di taskbar.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap questions">
+    <h2>Yang perlu diketahui</h2>
+    <details><summary>Jalan di Windows berapa?</summary><p>Sudah dites di Windows 10 64-bit. Di Windows 11 belum dites.</p></details>
+    <details><summary>Apakah dock mengirim data?</summary><p>Tidak. Isi dock dan pengaturannya disimpan di folder <code>data</code> di komputer sendiri.</p></details>
+    <details><summary>Bagaimana cara menghapusnya?</summary><p>Klik kanan dock, matikan Nyala bareng Windows, lalu tutup dock. Setelah itu hapus foldernya.</p></details>
+    <details><summary>Taskbar tidak kembali?</summary><p>Buka dock lagi, klik ikon gerigi, lalu pilih Tampil.</p></details>
+  </section>
+</main>
+<footer><div class="wrap">Dibuat dengan Rust. <a href="https://github.com/muhakbarcom/dock-widget/issues">Laporkan masalah</a></div></footer>
+</body>
+</html>

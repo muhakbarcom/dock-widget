@@ -1,0 +1,23 @@
+# Pushing a tag such as v0.1.0 builds the exe and publishes it as a release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd target/release
+          sha256sum dock-widget.exe > dock-widget.exe.sha256
+          gh release create "$GITHUB_REF_NAME" dock-widget.exe dock-widget.exe.sha256 \
+            --repo "$GITHUB_REPOSITORY" --title "Dock Widget $GITHUB_REF_NAME" \
+            --notes "Taruh dock-widget.exe di folder tersendiri, lalu jalankan. Khusus Windows 64-bit."
