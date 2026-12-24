@@ -1,46 +1,52 @@
 # Dock Widget
 
-Dock ala Mac untuk Windows: satu file exe kecil, tanpa instalasi, tanpa runtime tambahan. Dibuat dengan Rust, Win32, dan Direct2D.
+**English** · [Bahasa Indonesia](README.id.md)
 
-**[Download](https://github.com/muhakbarcom/dock-widget/releases/latest/download/dock-widget.exe)** · [Halaman web](https://muhakbarcom.github.io/dock-widget/)
+A Mac-style dock for Windows: one small exe, no installer, no extra runtime. Built with Rust, Win32, and Direct2D.
 
-![Dock Widget di desktop Windows](docs/dock.jpg)
+**[Download](https://github.com/muhakbarcom/dock-widget/releases/latest/download/dock-widget.exe)** · [Website](https://muhakbarcom.github.io/dock-widget/)
 
-## Pasang
+![Dock Widget on a Windows desktop](docs/dock.jpg)
 
-1. Taruh `dock-widget.exe` di folder tersendiri. Dock menyimpan isi dan pengaturannya di folder `data` di sebelah file itu.
-2. Jalankan. File ini belum ditandatangani, jadi Windows bisa menampilkan peringatan SmartScreen. Pilih **More info**, lalu **Run anyway**.
-3. Saat pertama dibuka, dock mengambil aplikasi yang sudah disematkan di taskbar.
+The dock's own menus are in Indonesian for now. This page gives each label as it appears, with its meaning.
 
-Dites di Windows 10 64-bit. Belum dites di Windows 11.
+## Install
 
-## Cara pakai
+1. Put `dock-widget.exe` in a folder of its own. The dock keeps its items and settings in a `data` folder next to that file.
+2. Run it. The file is not signed yet, so Windows may show a SmartScreen warning. Choose **More info**, then **Run anyway**.
+3. On first start, the dock picks up the apps pinned to your taskbar.
 
-- Klik: buka aplikasi. Kalau sudah terbuka: pindah ke jendelanya, klik lagi untuk minimize.
-- Shift+klik atau klik tengah: buka jendela baru.
-- Tombol `+`, atau seret file/shortcut ke dock: tambah.
-- Geser ikon: ubah urutan. Tarik ke atas lalu lepas: hapus.
-- Klik kanan: ukuran ikon, mode sembunyi, nyala bareng Windows, jam dan status, tutup dock.
-- Tombol Start: buka menu Start Windows.
-- Ikon gerigi: panel pengaturan Windows (taskbar, mode gelap, ikon desktop, volume, kunci, sleep, restart, matikan).
-- Ujung kanan: jaringan, volume, baterai, jam. Sorot untuk detail, klik untuk membuka pengaturannya (jam membuka pusat notifikasi).
-- Dock lagi sembunyi: tempelkan kursor ke tepi paling bawah layar utama, di bagian tengah.
+Tested on Windows 10 64-bit. Not tested on Windows 11 yet.
+
+## How to use it
+
+- Click: open an app. If it is already open, switch to its window. Click again to minimize.
+- Shift+click or middle-click: open a new window.
+- The `+` button, or dragging a file or shortcut onto the dock: add an item.
+- Drag an icon sideways: change the order. Drag it up and let go: remove it.
+- Right-click an app icon: choose which window to open, including minimized ones.
+- Right-click: Task Manager, icon size, hide mode, start with Windows, clock and status, close the dock.
+- Open apps show in the dock even when they are not pinned, and disappear once closed. Click the icon to go back to the window. Right-click for **Simpan di dock** (keep in dock) or **Tutup** (close).
+- The Start button, or the Windows key: the dock's own Start menu. Type to search, press Enter to open. Shortcuts such as Win+E still work. To get the built-in menu back, right-click the dock and turn off **Tombol Windows membuka menu dock** (Windows key opens the dock's menu).
+- Gear icon: a panel with Windows settings (taskbar, dark mode, desktop icons, volume, lock, sleep, restart, shut down).
+- Right end: network, volume, battery, clock. Hover for details. Click the network icon for wired connection details and the Wi-Fi list, where you can connect, disconnect, and turn Wi-Fi on or off. Click the volume icon to set the volume and choose the speaker and microphone. Click the battery to open its settings. Click the clock for a calendar and the notification center.
+- When the dock is hidden: push the cursor against the very bottom edge of the main screen, near the middle. This works over fullscreen apps too.
 
 ## Taskbar
 
-- Tampil dan Otomatis: setelan resmi Windows, tetap berlaku setelah dock ditutup.
-- Hilang: disembunyikan paksa selama dock jalan. Proses `dock-widget.exe` kedua menjaga supaya taskbar balik kalau dock ditutup atau crash. Kalau dua-duanya dimatikan, buka dock lagi lalu pilih Tampil.
+- **Tampil** (shown) and **Otomatis** (auto-hide): the regular Windows settings, which stay in effect after the dock is closed.
+- **Hilang** (hidden): kept hidden while the dock is running. A second `dock-widget.exe` process brings the taskbar back if the dock is closed or crashes. If both are killed, open the dock again and choose **Tampil**.
 
-## Hapus
+## Uninstall
 
-Matikan **Nyala bareng Windows** lewat klik kanan, tutup dock, lalu hapus foldernya.
+Right-click the dock and turn off **Nyala bareng Windows** (start with Windows), close the dock with **Tutup dock**, then delete its folder.
 
-## Build sendiri
+## Build it yourself
 
-Butuh [Rust](https://rustup.rs) dengan toolchain MSVC.
+You need [Rust](https://rustup.rs) with the MSVC toolchain.
 
     cargo build --release
 
-Hasilnya `target\release\dock-widget.exe`. Rilis di GitHub dibuat otomatis dari tag `v*` oleh `.github/workflows/release.yml`.
+The result is `target\release\dock-widget.exe`. Releases on GitHub are built automatically from `v*` tags by `.github/workflows/release.yml`.
 
-Kode di `src`: `main.rs` dock, `picker.rs` jendela tambah aplikasi, `shell.rs` ikon dan jendela Windows, `store.rs` pengaturan, `theme.rs` tema gelap, `panel.rs` panel pengaturan, `system.rs` setelan Windows, `status.rs` jam dan status, `canvas.rs` gambar.
+Code in `src`: `main.rs` the dock, `picker.rs` the add-app window, `shell.rs` icons and app windows, `store.rs` settings, `theme.rs` dark theme, `panel.rs` the settings panel, `system.rs` Windows settings, `status.rs` clock and status, `popup.rs` the popup window, `start.rs` the Start menu, `sound.rs` sound, `calendar.rs` the calendar, `wifi.rs` network and Wi-Fi, `canvas.rs` drawing.
