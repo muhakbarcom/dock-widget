@@ -22,13 +22,11 @@ Dites di Windows 10 64-bit. Belum dites di Windows 11.
 - Shift+klik atau klik tengah: buka jendela baru.
 - Tombol `+`, atau seret file/shortcut ke dock: tambah.
 - Geser ikon: ubah urutan. Tarik ke atas lalu lepas: hapus.
-- Klik kanan ikon aplikasi: pilih jendela yang mau dibuka, termasuk yang di-minimize.
-- Klik kanan: Task Manager, ukuran ikon, mode sembunyi, nyala bareng Windows, jam dan status, tutup dock.
-- Aplikasi yang sedang terbuka tampil di dock walau tidak dipasang, dan hilang lagi setelah ditutup. Klik ikonnya untuk kembali ke jendelanya. Klik kanan untuk **Simpan di dock** atau **Tutup**.
-- Tombol Start atau tombol Windows di keyboard: menu Start milik dock. Ketik untuk mencari, Enter untuk membuka. Shortcut seperti Win+E tetap jalan. Untuk memakai menu bawaan lagi: klik kanan dock, matikan **Tombol Windows membuka menu dock**.
+- Klik kanan: ukuran ikon, mode sembunyi, nyala bareng Windows, jam dan status, tutup dock.
+- Tombol Start: buka menu Start Windows.
 - Ikon gerigi: panel pengaturan Windows (taskbar, mode gelap, ikon desktop, volume, kunci, sleep, restart, matikan).
-- Ujung kanan: jaringan, volume, baterai, jam. Sorot untuk detail. Klik jaringan: info kabel LAN, daftar Wi-Fi, sambung, putus, nyala/mati. Klik volume: volume, pilih speaker dan mikrofon. Klik baterai: pengaturannya. Klik jam: kalender dan pusat notifikasi.
-- Dock lagi sembunyi: tempelkan kursor ke tepi paling bawah layar utama, di bagian tengah. Bisa juga saat aplikasi fullscreen.
+- Ujung kanan: jaringan, volume, baterai, jam. Sorot untuk detail. Klik jaringan atau baterai: pengaturannya di Windows. Klik volume: panel pengaturan dock. Klik jam: pusat notifikasi.
+- Dock lagi sembunyi: tempelkan kursor ke tepi paling bawah layar utama, di bagian tengah. Tidak berlaku saat aplikasi fullscreen.
 
 ## Taskbar
 
@@ -47,4 +45,4 @@ Butuh [Rust](https://rustup.rs) dengan toolchain MSVC.
 
 Hasilnya `target\release\dock-widget.exe`. Rilis di GitHub dibuat otomatis dari tag `v*` oleh `.github/workflows/release.yml`.
 
-Kode di `src`: `main.rs` dock, `picker.rs` jendela tambah aplikasi, `shell.rs` ikon dan jendela Windows, `store.rs` pengaturan, `theme.rs` tema gelap, `panel.rs` panel pengaturan, `system.rs` setelan Windows, `status.rs` jam dan status, `popup.rs` jendela popup, `start.rs` menu Start, `sound.rs` suara, `calendar.rs` kalender, `wifi.rs` jaringan dan Wi-Fi, `canvas.rs` gambar.
+Kode di `src`: `main.rs` dock, `picker.rs` jendela tambah aplikasi, `shell.rs` ikon dan jendela Windows, `store.rs` pengaturan, `theme.rs` tema gelap, `panel.rs` panel pengaturan, `system.rs` setelan Windows, `status.rs` jam dan status, `canvas.rs` gambar.

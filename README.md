@@ -24,13 +24,11 @@ Tested on Windows 10 64-bit. Not tested on Windows 11 yet.
 - Shift+click or middle-click: open a new window.
 - The `+` button, or dragging a file or shortcut onto the dock: add an item.
 - Drag an icon sideways: change the order. Drag it up and let go: remove it.
-- Right-click an app icon: choose which window to open, including minimized ones.
-- Right-click: Task Manager, icon size, hide mode, start with Windows, clock and status, close the dock.
-- Open apps show in the dock even when they are not pinned, and disappear once closed. Click the icon to go back to the window. Right-click for **Simpan di dock** (keep in dock) or **Tutup** (close).
-- The Start button, or the Windows key: the dock's own Start menu. Type to search, press Enter to open. Shortcuts such as Win+E still work. To get the built-in menu back, right-click the dock and turn off **Tombol Windows membuka menu dock** (Windows key opens the dock's menu).
+- Right-click: icon size, hide mode, start with Windows, clock and status, close the dock.
+- The Start button: opens the Windows Start menu.
 - Gear icon: a panel with Windows settings (taskbar, dark mode, desktop icons, volume, lock, sleep, restart, shut down).
-- Right end: network, volume, battery, clock. Hover for details. Click the network icon for wired connection details and the Wi-Fi list, where you can connect, disconnect, and turn Wi-Fi on or off. Click the volume icon to set the volume and choose the speaker and microphone. Click the battery to open its settings. Click the clock for a calendar and the notification center.
-- When the dock is hidden: push the cursor against the very bottom edge of the main screen, near the middle. This works over fullscreen apps too.
+- Right end: network, volume, battery, clock. Hover for details. Click the network or battery icon for its Windows settings, the volume icon for the dock's settings panel, and the clock for the notification center.
+- When the dock is hidden: push the cursor against the very bottom edge of the main screen, near the middle. This does not work over fullscreen apps.
 
 ## Hide or keep the Windows taskbar
 
@@ -49,4 +47,4 @@ You need [Rust](https://rustup.rs) with the MSVC toolchain.
 
 The result is `target\release\dock-widget.exe`. Releases on GitHub are built automatically from `v*` tags by `.github/workflows/release.yml`.
 
-Code in `src`: `main.rs` the dock, `picker.rs` the add-app window, `shell.rs` icons and app windows, `store.rs` settings, `theme.rs` dark theme, `panel.rs` the settings panel, `system.rs` Windows settings, `status.rs` clock and status, `popup.rs` the popup window, `start.rs` the Start menu, `sound.rs` sound, `calendar.rs` the calendar, `wifi.rs` network and Wi-Fi, `canvas.rs` drawing.
+Code in `src`: `main.rs` the dock, `picker.rs` the add-app window, `shell.rs` icons and app windows, `store.rs` settings, `theme.rs` dark theme, `panel.rs` the settings panel, `system.rs` Windows settings, `status.rs` clock and status, `canvas.rs` drawing.
